@@ -1,0 +1,1100 @@
+{
+  "language": "fr",
+  "duration": 63.64,
+  "word_count": 218,
+  "wps": 3.43,
+  "speech_start": 0.0,
+  "speech_end_gap": 0.7,
+  "words": [
+    {
+      "word": "Pourquoi",
+      "start": 0.0,
+      "end": 0.46
+    },
+    {
+      "word": "un",
+      "start": 0.46,
+      "end": 0.68
+    },
+    {
+      "word": "épicier",
+      "start": 0.68,
+      "end": 1.08
+    },
+    {
+      "word": "a",
+      "start": 1.08,
+      "end": 1.24
+    },
+    {
+      "word": "-t",
+      "start": 1.24,
+      "end": 1.28
+    },
+    {
+      "word": "-il",
+      "start": 1.28,
+      "end": 1.34
+    },
+    {
+      "word": "payé",
+      "start": 1.34,
+      "end": 1.66
+    },
+    {
+      "word": "des",
+      "start": 1.66,
+      "end": 1.8
+    },
+    {
+      "word": "acteurs",
+      "start": 1.8,
+      "end": 2.14
+    },
+    {
+      "word": "pour",
+      "start": 2.14,
+      "end": 2.3
+    },
+    {
+      "word": "faire",
+      "start": 2.3,
+      "end": 2.48
+    },
+    {
+      "word": "semblant",
+      "start": 2.48,
+      "end": 2.8
+    },
+    {
+      "word": "d",
+      "start": 2.8,
+      "end": 2.9
+    },
+    {
+      "word": "'acheter",
+      "start": 2.9,
+      "end": 3.1
+    },
+    {
+      "word": "des",
+      "start": 3.1,
+      "end": 3.24
+    },
+    {
+      "word": "pattes",
+      "start": 3.24,
+      "end": 3.72
+    },
+    {
+      "word": "?",
+      "start": 3.72,
+      "end": 3.9
+    },
+    {
+      "word": "Parce",
+      "start": 3.9,
+      "end": 4.04
+    },
+    {
+      "word": "que",
+      "start": 4.04,
+      "end": 4.2
+    },
+    {
+      "word": "sans",
+      "start": 4.2,
+      "end": 4.4
+    },
+    {
+      "word": "eux,",
+      "start": 4.4,
+      "end": 4.58
+    },
+    {
+      "word": "tu",
+      "start": 4.66,
+      "end": 4.72
+    },
+    {
+      "word": "porterais",
+      "start": 4.72,
+      "end": 5.18
+    },
+    {
+      "word": "encore",
+      "start": 5.18,
+      "end": 5.34
+    },
+    {
+      "word": "tes",
+      "start": 5.34,
+      "end": 5.56
+    },
+    {
+      "word": "courses",
+      "start": 5.56,
+      "end": 5.78
+    },
+    {
+      "word": "à",
+      "start": 5.78,
+      "end": 5.94
+    },
+    {
+      "word": "bout",
+      "start": 5.94,
+      "end": 6.06
+    },
+    {
+      "word": "de",
+      "start": 6.06,
+      "end": 6.16
+    },
+    {
+      "word": "bras.",
+      "start": 6.16,
+      "end": 6.36
+    },
+    {
+      "word": "En",
+      "start": 6.94,
+      "end": 7.1
+    },
+    {
+      "word": "1936,",
+      "start": 7.1,
+      "end": 7.96
+    },
+    {
+      "word": "Sylvain",
+      "start": 8.46,
+      "end": 8.7
+    },
+    {
+      "word": "Goldman",
+      "start": 8.7,
+      "end": 9.02
+    },
+    {
+      "word": "possède",
+      "start": 9.02,
+      "end": 9.48
+    },
+    {
+      "word": "les",
+      "start": 9.48,
+      "end": 9.64
+    },
+    {
+      "word": "magasins",
+      "start": 9.64,
+      "end": 10.04
+    },
+    {
+      "word": "Humpty",
+      "start": 10.04,
+      "end": 10.4
+    },
+    {
+      "word": "Dumpty",
+      "start": 10.4,
+      "end": 10.74
+    },
+    {
+      "word": "à",
+      "start": 10.74,
+      "end": 10.88
+    },
+    {
+      "word": "Oklahoma",
+      "start": 10.88,
+      "end": 11.16
+    },
+    {
+      "word": "City.",
+      "start": 11.16,
+      "end": 11.6
+    },
+    {
+      "word": "Son",
+      "start": 12.22,
+      "end": 12.42
+    },
+    {
+      "word": "pire",
+      "start": 12.42,
+      "end": 12.66
+    },
+    {
+      "word": "ennemi,",
+      "start": 12.66,
+      "end": 12.92
+    },
+    {
+      "word": "ce",
+      "start": 13.0,
+      "end": 13.08
+    },
+    {
+      "word": "ne",
+      "start": 13.08,
+      "end": 13.14
+    },
+    {
+      "word": "sont",
+      "start": 13.14,
+      "end": 13.26
+    },
+    {
+      "word": "pas",
+      "start": 13.26,
+      "end": 13.4
+    },
+    {
+      "word": "les",
+      "start": 13.4,
+      "end": 13.5
+    },
+    {
+      "word": "voleurs,",
+      "start": 13.5,
+      "end": 13.86
+    },
+    {
+      "word": "c",
+      "start": 14.12,
+      "end": 14.28
+    },
+    {
+      "word": "'est",
+      "start": 14.28,
+      "end": 14.3
+    },
+    {
+      "word": "la",
+      "start": 14.3,
+      "end": 14.4
+    },
+    {
+      "word": "gravité.",
+      "start": 14.4,
+      "end": 14.88
+    },
+    {
+      "word": "Dès",
+      "start": 15.52,
+      "end": 15.72
+    },
+    {
+      "word": "qu",
+      "start": 15.72,
+      "end": 15.84
+    },
+    {
+      "word": "'un",
+      "start": 15.84,
+      "end": 15.92
+    },
+    {
+      "word": "panier",
+      "start": 15.92,
+      "end": 16.16
+    },
+    {
+      "word": "pèse",
+      "start": 16.16,
+      "end": 16.38
+    },
+    {
+      "word": "trop",
+      "start": 16.38,
+      "end": 16.58
+    },
+    {
+      "word": "lourd,",
+      "start": 16.58,
+      "end": 16.8
+    },
+    {
+      "word": "le",
+      "start": 17.1,
+      "end": 17.2
+    },
+    {
+      "word": "client",
+      "start": 17.2,
+      "end": 17.44
+    },
+    {
+      "word": "stop",
+      "start": 17.44,
+      "end": 17.68
+    },
+    {
+      "word": "net",
+      "start": 17.68,
+      "end": 17.96
+    },
+    {
+      "word": "et",
+      "start": 17.96,
+      "end": 18.24
+    },
+    {
+      "word": "file",
+      "start": 18.24,
+      "end": 18.48
+    },
+    {
+      "word": "à",
+      "start": 18.48,
+      "end": 18.6
+    },
+    {
+      "word": "la",
+      "start": 18.6,
+      "end": 18.68
+    },
+    {
+      "word": "caisse.",
+      "start": 18.68,
+      "end": 19.06
+    },
+    {
+      "word": "Alors",
+      "start": 19.68,
+      "end": 19.82
+    },
+    {
+      "word": "Goldman",
+      "start": 19.82,
+      "end": 20.18
+    },
+    {
+      "word": "bricole",
+      "start": 20.18,
+      "end": 20.68
+    },
+    {
+      "word": "une",
+      "start": 20.68,
+      "end": 20.84
+    },
+    {
+      "word": "drôle",
+      "start": 20.84,
+      "end": 21.06
+    },
+    {
+      "word": "de",
+      "start": 21.06,
+      "end": 21.18
+    },
+    {
+      "word": "machine,",
+      "start": 21.18,
+      "end": 21.5
+    },
+    {
+      "word": "deux",
+      "start": 22.0,
+      "end": 22.12
+    },
+    {
+      "word": "chaises",
+      "start": 22.12,
+      "end": 22.46
+    },
+    {
+      "word": "pliantes",
+      "start": 22.46,
+      "end": 22.78
+    },
+    {
+      "word": "collées",
+      "start": 22.78,
+      "end": 23.08
+    },
+    {
+      "word": "face",
+      "start": 23.08,
+      "end": 23.24
+    },
+    {
+      "word": "à",
+      "start": 23.24,
+      "end": 23.36
+    },
+    {
+      "word": "face,",
+      "start": 23.36,
+      "end": 23.66
+    },
+    {
+      "word": "des",
+      "start": 23.98,
+      "end": 24.06
+    },
+    {
+      "word": "roulettes",
+      "start": 24.06,
+      "end": 24.42
+    },
+    {
+      "word": "en",
+      "start": 24.42,
+      "end": 24.52
+    },
+    {
+      "word": "dessous",
+      "start": 24.52,
+      "end": 24.82
+    },
+    {
+      "word": "et",
+      "start": 24.82,
+      "end": 25.14
+    },
+    {
+      "word": "un",
+      "start": 25.14,
+      "end": 25.28
+    },
+    {
+      "word": "panier",
+      "start": 25.28,
+      "end": 25.52
+    },
+    {
+      "word": "par",
+      "start": 25.52,
+      "end": 25.66
+    },
+    {
+      "word": "-dessus.",
+      "start": 25.66,
+      "end": 26.02
+    },
+    {
+      "word": "Le",
+      "start": 26.02,
+      "end": 26.76
+    },
+    {
+      "word": "4",
+      "start": 26.76,
+      "end": 27.0
+    },
+    {
+      "word": "juin",
+      "start": 27.0,
+      "end": 27.4
+    },
+    {
+      "word": "1937,",
+      "start": 27.4,
+      "end": 28.28
+    },
+    {
+      "word": "il",
+      "start": 28.48,
+      "end": 28.48
+    },
+    {
+      "word": "les",
+      "start": 28.48,
+      "end": 28.62
+    },
+    {
+      "word": "sort",
+      "start": 28.62,
+      "end": 28.8
+    },
+    {
+      "word": "fièrement",
+      "start": 28.8,
+      "end": 29.18
+    },
+    {
+      "word": "à",
+      "start": 29.18,
+      "end": 29.34
+    },
+    {
+      "word": "l",
+      "start": 29.34,
+      "end": 29.38
+    },
+    {
+      "word": "'entrée",
+      "start": 29.38,
+      "end": 29.56
+    },
+    {
+      "word": "du",
+      "start": 29.56,
+      "end": 29.68
+    },
+    {
+      "word": "magasin,",
+      "start": 29.68,
+      "end": 30.12
+    },
+    {
+      "word": "et",
+      "start": 30.34,
+      "end": 30.52
+    },
+    {
+      "word": "c",
+      "start": 30.52,
+      "end": 30.62
+    },
+    {
+      "word": "'est",
+      "start": 30.62,
+      "end": 30.64
+    },
+    {
+      "word": "le",
+      "start": 30.64,
+      "end": 30.76
+    },
+    {
+      "word": "bide",
+      "start": 30.76,
+      "end": 30.96
+    },
+    {
+      "word": "total.",
+      "start": 30.96,
+      "end": 31.22
+    },
+    {
+      "word": "Personne",
+      "start": 31.74,
+      "end": 32.12
+    },
+    {
+      "word": "n",
+      "start": 32.12,
+      "end": 32.2
+    },
+    {
+      "word": "'y",
+      "start": 32.2,
+      "end": 32.22
+    },
+    {
+      "word": "touche.",
+      "start": 32.22,
+      "end": 32.52
+    },
+    {
+      "word": "Les",
+      "start": 33.12,
+      "end": 33.32
+    },
+    {
+      "word": "femmes",
+      "start": 33.32,
+      "end": 33.48
+    },
+    {
+      "word": "trouvent",
+      "start": 33.48,
+      "end": 33.76
+    },
+    {
+      "word": "que",
+      "start": 33.76,
+      "end": 33.86
+    },
+    {
+      "word": "ça",
+      "start": 33.86,
+      "end": 34.0
+    },
+    {
+      "word": "ressemble",
+      "start": 34.0,
+      "end": 34.4
+    },
+    {
+      "word": "à",
+      "start": 34.4,
+      "end": 34.5
+    },
+    {
+      "word": "une",
+      "start": 34.5,
+      "end": 34.62
+    },
+    {
+      "word": "poussette.",
+      "start": 34.62,
+      "end": 34.96
+    },
+    {
+      "word": "Les",
+      "start": 35.4,
+      "end": 35.52
+    },
+    {
+      "word": "hommes,",
+      "start": 35.52,
+      "end": 35.82
+    },
+    {
+      "word": "ils",
+      "start": 35.92,
+      "end": 36.02
+    },
+    {
+      "word": "ont",
+      "start": 36.02,
+      "end": 36.16
+    },
+    {
+      "word": "peur",
+      "start": 36.16,
+      "end": 36.36
+    },
+    {
+      "word": "de",
+      "start": 36.36,
+      "end": 36.48
+    },
+    {
+      "word": "passer",
+      "start": 36.48,
+      "end": 36.74
+    },
+    {
+      "word": "pour",
+      "start": 36.74,
+      "end": 36.94
+    },
+    {
+      "word": "des",
+      "start": 36.94,
+      "end": 37.06
+    },
+    {
+      "word": "faibles.",
+      "start": 37.06,
+      "end": 37.4
+    },
+    {
+      "word": "La",
+      "start": 37.86,
+      "end": 37.94
+    },
+    {
+      "word": "plupart",
+      "start": 37.94,
+      "end": 38.1
+    },
+    {
+      "word": "des",
+      "start": 38.1,
+      "end": 38.42
+    },
+    {
+      "word": "gens",
+      "start": 38.42,
+      "end": 38.62
+    },
+    {
+      "word": "auraient",
+      "start": 38.62,
+      "end": 38.8
+    },
+    {
+      "word": "tout",
+      "start": 38.8,
+      "end": 39.0
+    },
+    {
+      "word": "rangé,",
+      "start": 39.0,
+      "end": 39.38
+    },
+    {
+      "word": "pas",
+      "start": 39.6,
+      "end": 39.72
+    },
+    {
+      "word": "Goldman.",
+      "start": 39.72,
+      "end": 40.0
+    },
+    {
+      "word": "Ils",
+      "start": 40.78,
+      "end": 40.94
+    },
+    {
+      "word": "embauchent",
+      "start": 40.94,
+      "end": 41.26
+    },
+    {
+      "word": "des",
+      "start": 41.26,
+      "end": 41.4
+    },
+    {
+      "word": "mannequins,",
+      "start": 41.4,
+      "end": 41.76
+    },
+    {
+      "word": "hommes",
+      "start": 41.96,
+      "end": 42.1
+    },
+    {
+      "word": "et",
+      "start": 42.1,
+      "end": 42.22
+    },
+    {
+      "word": "femmes,",
+      "start": 42.22,
+      "end": 42.52
+    },
+    {
+      "word": "et",
+      "start": 42.74,
+      "end": 42.86
+    },
+    {
+      "word": "les",
+      "start": 42.86,
+      "end": 42.98
+    },
+    {
+      "word": "paix",
+      "start": 42.98,
+      "end": 43.2
+    },
+    {
+      "word": "pour",
+      "start": 43.2,
+      "end": 43.38
+    },
+    {
+      "word": "défiler",
+      "start": 43.38,
+      "end": 43.74
+    },
+    {
+      "word": "dans",
+      "start": 43.74,
+      "end": 43.9
+    },
+    {
+      "word": "les",
+      "start": 43.9,
+      "end": 44.02
+    },
+    {
+      "word": "allées",
+      "start": 44.02,
+      "end": 44.22
+    },
+    {
+      "word": "en",
+      "start": 44.22,
+      "end": 44.34
+    },
+    {
+      "word": "poussant",
+      "start": 44.34,
+      "end": 44.68
+    },
+    {
+      "word": "un",
+      "start": 44.68,
+      "end": 44.8
+    },
+    {
+      "word": "chariot",
+      "start": 44.8,
+      "end": 45.14
+    },
+    {
+      "word": "plein",
+      "start": 45.14,
+      "end": 45.42
+    },
+    {
+      "word": "à",
+      "start": 45.42,
+      "end": 45.54
+    },
+    {
+      "word": "craquer.",
+      "start": 45.54,
+      "end": 45.84
+    },
+    {
+      "word": "Les",
+      "start": 46.38,
+      "end": 46.6
+    },
+    {
+      "word": "vrais",
+      "start": 46.6,
+      "end": 46.8
+    },
+    {
+      "word": "clients",
+      "start": 46.8,
+      "end": 47.1
+    },
+    {
+      "word": "observent,",
+      "start": 47.1,
+      "end": 47.72
+    },
+    {
+      "word": "hésitent,",
+      "start": 47.94,
+      "end": 48.56
+    },
+    {
+      "word": "puis",
+      "start": 48.72,
+      "end": 48.92
+    },
+    {
+      "word": "copient.",
+      "start": 48.92,
+      "end": 49.28
+    },
+    {
+      "word": "Les",
+      "start": 49.82,
+      "end": 49.96
+    },
+    {
+      "word": "faits",
+      "start": 49.96,
+      "end": 50.18
+    },
+    {
+      "word": "boules",
+      "start": 50.18,
+      "end": 50.28
+    },
+    {
+      "word": "de",
+      "start": 50.28,
+      "end": 50.38
+    },
+    {
+      "word": "neige",
+      "start": 50.38,
+      "end": 50.62
+    },
+    {
+      "word": "est",
+      "start": 50.62,
+      "end": 50.76
+    },
+    {
+      "word": "instantané.",
+      "start": 50.76,
+      "end": 51.36
+    },
+    {
+      "word": "Certains",
+      "start": 51.9,
+      "end": 52.26
+    },
+    {
+      "word": "magasins",
+      "start": 52.26,
+      "end": 52.58
+    },
+    {
+      "word": "attendront",
+      "start": 52.58,
+      "end": 52.94
+    },
+    {
+      "word": "7",
+      "start": 52.94,
+      "end": 53.22
+    },
+    {
+      "word": "ans",
+      "start": 53.22,
+      "end": 53.38
+    },
+    {
+      "word": "pour",
+      "start": 53.38,
+      "end": 53.54
+    },
+    {
+      "word": "en",
+      "start": 53.54,
+      "end": 53.64
+    },
+    {
+      "word": "recevoir.",
+      "start": 53.64,
+      "end": 54.08
+    },
+    {
+      "word": "Aujourd",
+      "start": 54.62,
+      "end": 54.88
+    },
+    {
+      "word": "'hui,",
+      "start": 54.88,
+      "end": 55.3
+    },
+    {
+      "word": "rien",
+      "start": 55.58,
+      "end": 55.74
+    },
+    {
+      "word": "qu",
+      "start": 55.74,
+      "end": 55.9
+    },
+    {
+      "word": "'aux",
+      "start": 55.9,
+      "end": 55.98
+    },
+    {
+      "word": "Etats",
+      "start": 55.98,
+      "end": 56.2
+    },
+    {
+      "word": "-Unis,",
+      "start": 56.2,
+      "end": 56.48
+    },
+    {
+      "word": "20",
+      "start": 56.84,
+      "end": 57.0
+    },
+    {
+      "word": "à",
+      "start": 57.0,
+      "end": 57.1
+    },
+    {
+      "word": "25",
+      "start": 57.1,
+      "end": 57.52
+    },
+    {
+      "word": "millions",
+      "start": 57.52,
+      "end": 57.76
+    },
+    {
+      "word": "de",
+      "start": 57.76,
+      "end": 57.94
+    },
+    {
+      "word": "chariots",
+      "start": 57.94,
+      "end": 58.36
+    },
+    {
+      "word": "roulent",
+      "start": 58.36,
+      "end": 58.72
+    },
+    {
+      "word": "en",
+      "start": 58.72,
+      "end": 58.8
+    },
+    {
+      "word": "même",
+      "start": 58.8,
+      "end": 58.96
+    },
+    {
+      "word": "temps.",
+      "start": 58.96,
+      "end": 59.22
+    },
+    {
+      "word": "Tout",
+      "start": 59.88,
+      "end": 60.14
+    },
+    {
+      "word": "ça",
+      "start": 60.14,
+      "end": 60.38
+    },
+    {
+      "word": "grâce",
+      "start": 60.38,
+      "end": 60.72
+    },
+    {
+      "word": "à",
+      "start": 60.72,
+      "end": 60.86
+    },
+    {
+      "word": "un",
+      "start": 60.86,
+      "end": 60.98
+    },
+    {
+      "word": "mensonge",
+      "start": 60.98,
+      "end": 61.28
+    },
+    {
+      "word": "marketing",
+      "start": 61.28,
+      "end": 61.66
+    },
+    {
+      "word": "vieux",
+      "start": 61.66,
+      "end": 62.08
+    },
+    {
+      "word": "de",
+      "start": 62.08,
+      "end": 62.16
+    },
+    {
+      "word": "presque",
+      "start": 62.16,
+      "end": 62.36
+    },
+    {
+      "word": "un",
+      "start": 62.36,
+      "end": 62.6
+    },
+    {
+      "word": "siècle.",
+      "start": 62.6,
+      "end": 62.94
+    }
+  ]
+}
