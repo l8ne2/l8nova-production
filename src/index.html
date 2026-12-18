@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>L8NOVA Engine Renderer</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      canvas { display: block; width: 1080px; height: 1920px; }
+    </style>
+    <script>
+      window.__l8_errors = [];
+      window.addEventListener("error", (e) => {
+        const msg = e.error && e.error.stack ? e.error.stack : e.message;
+        window.__l8_errors.push(msg);
+        fetch("/error", { method: "POST", body: "window.error: " + msg }).catch(() => {});
+      });
+      window.addEventListener("unhandledrejection", (e) => {
+        const msg = e.reason && e.reason.stack ? e.reason.stack : String(e.reason);
+        window.__l8_errors.push(msg);
+        fetch("/error", { method: "POST", body: "unhandledrejection: " + msg }).catch(() => {});
+      });
+    </script>
+  </head>
+  <body>
+    <canvas id="l8nova-canvas" width="1080" height="1920"></canvas>
+    <script type="module" src="./bundle.js"></script>
+  </body>
+</html>

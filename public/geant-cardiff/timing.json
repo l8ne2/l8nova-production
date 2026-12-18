@@ -1,0 +1,904 @@
+{
+  "ep": "geant-cardiff",
+  "lang": "fr",
+  "engine": "human-recording",
+  "total": 61.56,
+  "shots": [
+    {
+      "id": "s01",
+      "start": 0,
+      "end": 2.3,
+      "words": [
+        {
+          "w": "Deux",
+          "start": 0,
+          "end": 0.405
+        },
+        {
+          "w": "ouvriers",
+          "start": 0.405,
+          "end": 1.1
+        },
+        {
+          "w": "creusaient",
+          "start": 1.1,
+          "end": 1.5
+        },
+        {
+          "w": "un",
+          "start": 1.5,
+          "end": 1.9
+        },
+        {
+          "w": "champ",
+          "start": 1.9,
+          "end": 2.3
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "start": 2.3,
+      "end": 5.22,
+      "words": [
+        {
+          "w": "lorsqu'ils",
+          "start": 2.3,
+          "end": 2.735
+        },
+        {
+          "w": "découvrirent",
+          "start": 2.735,
+          "end": 3.21
+        },
+        {
+          "w": "un",
+          "start": 3.21,
+          "end": 3.475
+        },
+        {
+          "w": "immense",
+          "start": 3.475,
+          "end": 3.78
+        },
+        {
+          "w": "corps",
+          "start": 3.78,
+          "end": 3.955
+        },
+        {
+          "w": "humain",
+          "start": 3.955,
+          "end": 4.26
+        },
+        {
+          "w": "pétrifié",
+          "start": 4.26,
+          "end": 4.695
+        },
+        {
+          "w": "sous",
+          "start": 4.695,
+          "end": 4.87
+        },
+        {
+          "w": "leurs",
+          "start": 4.87,
+          "end": 5.045
+        },
+        {
+          "w": "pieds.",
+          "start": 5.045,
+          "end": 5.22
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "start": 5.22,
+      "end": 11.45,
+      "words": [
+        {
+          "w": "La",
+          "start": 5.22,
+          "end": 5.445
+        },
+        {
+          "w": "nouvelle",
+          "start": 5.445,
+          "end": 5.83
+        },
+        {
+          "w": "se",
+          "start": 5.83,
+          "end": 6.055
+        },
+        {
+          "w": "répandit",
+          "start": 6.055,
+          "end": 6.62
+        },
+        {
+          "w": "rapidement",
+          "start": 6.62,
+          "end": 7.335
+        },
+        {
+          "w": "et",
+          "start": 7.335,
+          "end": 7.565
+        },
+        {
+          "w": "des",
+          "start": 7.565,
+          "end": 7.78
+        },
+        {
+          "w": "centaines",
+          "start": 7.78,
+          "end": 8.335
+        },
+        {
+          "w": "de",
+          "start": 8.335,
+          "end": 8.525
+        },
+        {
+          "w": "curieux",
+          "start": 8.525,
+          "end": 8.785
+        },
+        {
+          "w": "arrivèrent",
+          "start": 8.785,
+          "end": 9.505
+        },
+        {
+          "w": "pour",
+          "start": 9.505,
+          "end": 9.725
+        },
+        {
+          "w": "observer",
+          "start": 9.725,
+          "end": 10.28
+        },
+        {
+          "w": "cette",
+          "start": 10.28,
+          "end": 10.475
+        },
+        {
+          "w": "mystérieuse",
+          "start": 10.475,
+          "end": 10.895
+        },
+        {
+          "w": "découverte.",
+          "start": 10.895,
+          "end": 11.45
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "start": 11.45,
+      "end": 16.32,
+      "words": [
+        {
+          "w": "Certains",
+          "start": 11.45,
+          "end": 11.91
+        },
+        {
+          "w": "pensaient",
+          "start": 11.91,
+          "end": 12.37
+        },
+        {
+          "w": "avoir",
+          "start": 12.37,
+          "end": 12.635
+        },
+        {
+          "w": "trouvé",
+          "start": 12.635,
+          "end": 12.875
+        },
+        {
+          "w": "la",
+          "start": 12.875,
+          "end": 13.16
+        },
+        {
+          "w": "preuve",
+          "start": 13.16,
+          "end": 13.425
+        },
+        {
+          "w": "que",
+          "start": 13.425,
+          "end": 13.69
+        },
+        {
+          "w": "des",
+          "start": 13.69,
+          "end": 13.915
+        },
+        {
+          "w": "géants",
+          "start": 13.915,
+          "end": 14.22
+        },
+        {
+          "w": "avaient",
+          "start": 14.22,
+          "end": 14.665
+        },
+        {
+          "w": "réellement",
+          "start": 14.665,
+          "end": 15.295
+        },
+        {
+          "w": "vécu",
+          "start": 15.295,
+          "end": 15.79
+        },
+        {
+          "w": "sur",
+          "start": 15.79,
+          "end": 16.055
+        },
+        {
+          "w": "Terre.",
+          "start": 16.055,
+          "end": 16.32
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "start": 16.32,
+      "end": 23.34,
+      "words": [
+        {
+          "w": "Très",
+          "start": 16.32,
+          "end": 16.54
+        },
+        {
+          "w": "vite,",
+          "start": 16.54,
+          "end": 16.76
+        },
+        {
+          "w": "l'histoire",
+          "start": 16.76,
+          "end": 16.975
+        },
+        {
+          "w": "attira",
+          "start": 16.975,
+          "end": 17.515
+        },
+        {
+          "w": "tellement",
+          "start": 17.515,
+          "end": 18.06
+        },
+        {
+          "w": "de",
+          "start": 18.06,
+          "end": 18.27
+        },
+        {
+          "w": "monde",
+          "start": 18.27,
+          "end": 18.475
+        },
+        {
+          "w": "que",
+          "start": 18.475,
+          "end": 18.715
+        },
+        {
+          "w": "les",
+          "start": 18.715,
+          "end": 18.975
+        },
+        {
+          "w": "propriétaires",
+          "start": 18.975,
+          "end": 19.625
+        },
+        {
+          "w": "décidèrent",
+          "start": 19.625,
+          "end": 20.345
+        },
+        {
+          "w": "de",
+          "start": 20.345,
+          "end": 20.54
+        },
+        {
+          "w": "faire",
+          "start": 20.54,
+          "end": 20.78
+        },
+        {
+          "w": "payer",
+          "start": 20.78,
+          "end": 21
+        },
+        {
+          "w": "les",
+          "start": 21,
+          "end": 21.23
+        },
+        {
+          "w": "visiteurs",
+          "start": 21.23,
+          "end": 21.57
+        },
+        {
+          "w": "pour",
+          "start": 21.57,
+          "end": 21.87
+        },
+        {
+          "w": "admirer",
+          "start": 21.87,
+          "end": 22.36
+        },
+        {
+          "w": "cette",
+          "start": 22.36,
+          "end": 22.645
+        },
+        {
+          "w": "étrange",
+          "start": 22.645,
+          "end": 22.96
+        },
+        {
+          "w": "créature.",
+          "start": 22.96,
+          "end": 23.34
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "start": 23.34,
+      "end": 29.78,
+      "words": [
+        {
+          "w": "Des",
+          "start": 23.34,
+          "end": 23.55
+        },
+        {
+          "w": "scientifiques,",
+          "start": 23.55,
+          "end": 24.22
+        },
+        {
+          "w": "des",
+          "start": 24.22,
+          "end": 24.43
+        },
+        {
+          "w": "journalistes",
+          "start": 24.43,
+          "end": 25.105
+        },
+        {
+          "w": "et",
+          "start": 25.105,
+          "end": 25.315
+        },
+        {
+          "w": "même",
+          "start": 25.315,
+          "end": 25.525
+        },
+        {
+          "w": "des",
+          "start": 25.525,
+          "end": 25.73
+        },
+        {
+          "w": "hommes",
+          "start": 25.73,
+          "end": 26.085
+        },
+        {
+          "w": "d'affaires",
+          "start": 26.085,
+          "end": 26.615
+        },
+        {
+          "w": "commencèrent",
+          "start": 26.615,
+          "end": 27.29
+        },
+        {
+          "w": "à",
+          "start": 27.29,
+          "end": 27.495
+        },
+        {
+          "w": "s'intéresser",
+          "start": 27.495,
+          "end": 28.17
+        },
+        {
+          "w": "à",
+          "start": 28.17,
+          "end": 28.415
+        },
+        {
+          "w": "cette",
+          "start": 28.415,
+          "end": 28.57
+        },
+        {
+          "w": "découverte",
+          "start": 28.57,
+          "end": 29.08
+        },
+        {
+          "w": "exceptionnelle.",
+          "start": 29.08,
+          "end": 29.78
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "start": 29.78,
+      "end": 33.76,
+      "words": [
+        {
+          "w": "Mais",
+          "start": 29.78,
+          "end": 30.055
+        },
+        {
+          "w": "tu",
+          "start": 30.055,
+          "end": 30.395
+        },
+        {
+          "w": "vois,",
+          "start": 30.395,
+          "end": 30.7
+        },
+        {
+          "w": "en",
+          "start": 30.7,
+          "end": 31.01
+        },
+        {
+          "w": "réalité,",
+          "start": 31.01,
+          "end": 31.545
+        },
+        {
+          "w": "ce",
+          "start": 31.545,
+          "end": 31.85
+        },
+        {
+          "w": "géant",
+          "start": 31.85,
+          "end": 32.155
+        },
+        {
+          "w": "n'avait",
+          "start": 32.155,
+          "end": 32.7
+        },
+        {
+          "w": "jamais",
+          "start": 32.7,
+          "end": 33.225
+        },
+        {
+          "w": "existé.",
+          "start": 33.225,
+          "end": 33.76
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "start": 33.76,
+      "end": 37.46,
+      "words": [
+        {
+          "w": "Un",
+          "start": 33.76,
+          "end": 33.985
+        },
+        {
+          "w": "homme",
+          "start": 33.985,
+          "end": 34.32
+        },
+        {
+          "w": "nommé",
+          "start": 34.32,
+          "end": 34.6
+        },
+        {
+          "w": "George",
+          "start": 34.6,
+          "end": 34.88
+        },
+        {
+          "w": "Hull",
+          "start": 34.88,
+          "end": 35.115
+        },
+        {
+          "w": "avait",
+          "start": 35.115,
+          "end": 35.645
+        },
+        {
+          "w": "commandé",
+          "start": 35.645,
+          "end": 36.15
+        },
+        {
+          "w": "une",
+          "start": 36.15,
+          "end": 36.41
+        },
+        {
+          "w": "statue",
+          "start": 36.41,
+          "end": 36.9
+        },
+        {
+          "w": "en",
+          "start": 36.9,
+          "end": 37.18
+        },
+        {
+          "w": "plâtre,",
+          "start": 37.18,
+          "end": 37.46
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "start": 37.46,
+      "end": 41.81,
+      "words": [
+        {
+          "w": "l'avait",
+          "start": 37.46,
+          "end": 38.075
+        },
+        {
+          "w": "volontairement",
+          "start": 38.075,
+          "end": 39.755
+        },
+        {
+          "w": "enterrée",
+          "start": 39.755,
+          "end": 40.645
+        },
+        {
+          "w": "dans",
+          "start": 40.645,
+          "end": 41.035
+        },
+        {
+          "w": "ce",
+          "start": 41.035,
+          "end": 41.385
+        },
+        {
+          "w": "champ,",
+          "start": 41.385,
+          "end": 41.81
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "start": 41.81,
+      "end": 45.48,
+      "words": [
+        {
+          "w": "puis",
+          "start": 41.81,
+          "end": 42.03
+        },
+        {
+          "w": "avait",
+          "start": 42.03,
+          "end": 42.395
+        },
+        {
+          "w": "organisé",
+          "start": 42.395,
+          "end": 42.945
+        },
+        {
+          "w": "sa",
+          "start": 42.945,
+          "end": 43.18
+        },
+        {
+          "w": "prétendue",
+          "start": 43.18,
+          "end": 43.725
+        },
+        {
+          "w": "découverte",
+          "start": 43.725,
+          "end": 44.27
+        },
+        {
+          "w": "pour",
+          "start": 44.27,
+          "end": 44.51
+        },
+        {
+          "w": "tromper",
+          "start": 44.51,
+          "end": 44.875
+        },
+        {
+          "w": "le",
+          "start": 44.875,
+          "end": 45.095
+        },
+        {
+          "w": "public.",
+          "start": 45.095,
+          "end": 45.48
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "start": 45.48,
+      "end": 52.34,
+      "words": [
+        {
+          "w": "Et",
+          "start": 45.48,
+          "end": 45.7
+        },
+        {
+          "w": "le",
+          "start": 45.7,
+          "end": 45.93
+        },
+        {
+          "w": "plus",
+          "start": 45.93,
+          "end": 46.205
+        },
+        {
+          "w": "incroyable,",
+          "start": 46.205,
+          "end": 46.565
+        },
+        {
+          "w": "c'est",
+          "start": 46.565,
+          "end": 46.805
+        },
+        {
+          "w": "que",
+          "start": 46.805,
+          "end": 47
+        },
+        {
+          "w": "même",
+          "start": 47,
+          "end": 47.205
+        },
+        {
+          "w": "après",
+          "start": 47.205,
+          "end": 47.635
+        },
+        {
+          "w": "la",
+          "start": 47.635,
+          "end": 47.84
+        },
+        {
+          "w": "révélation",
+          "start": 47.84,
+          "end": 48.575
+        },
+        {
+          "w": "de",
+          "start": 48.575,
+          "end": 48.825
+        },
+        {
+          "w": "la",
+          "start": 48.825,
+          "end": 49.03
+        },
+        {
+          "w": "supercherie,",
+          "start": 49.03,
+          "end": 49.755
+        },
+        {
+          "w": "certains",
+          "start": 49.755,
+          "end": 50.15
+        },
+        {
+          "w": "continuaient",
+          "start": 50.15,
+          "end": 50.71
+        },
+        {
+          "w": "à",
+          "start": 50.71,
+          "end": 50.935
+        },
+        {
+          "w": "défendre",
+          "start": 50.935,
+          "end": 51.33
+        },
+        {
+          "w": "l'existence",
+          "start": 51.33,
+          "end": 51.89
+        },
+        {
+          "w": "du",
+          "start": 51.89,
+          "end": 52.115
+        },
+        {
+          "w": "géant.",
+          "start": 52.115,
+          "end": 52.34
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "start": 52.34,
+      "end": 57.42,
+      "words": [
+        {
+          "w": "Finalement,",
+          "start": 52.34,
+          "end": 53.22
+        },
+        {
+          "w": "ce",
+          "start": 53.22,
+          "end": 53.49
+        },
+        {
+          "w": "qui",
+          "start": 53.49,
+          "end": 53.76
+        },
+        {
+          "w": "semblait",
+          "start": 53.76,
+          "end": 54.24
+        },
+        {
+          "w": "être",
+          "start": 54.24,
+          "end": 54.44
+        },
+        {
+          "w": "une",
+          "start": 54.44,
+          "end": 54.77
+        },
+        {
+          "w": "découverte",
+          "start": 54.77,
+          "end": 55.46
+        },
+        {
+          "w": "archéologique",
+          "start": 55.46,
+          "end": 56.605
+        },
+        {
+          "w": "extraordinaire",
+          "start": 56.605,
+          "end": 57.42
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "start": 57.42,
+      "end": 61.56,
+      "words": [
+        {
+          "w": "n'était",
+          "start": 57.42,
+          "end": 57.75
+        },
+        {
+          "w": "qu'une",
+          "start": 57.75,
+          "end": 58.155
+        },
+        {
+          "w": "statue",
+          "start": 58.155,
+          "end": 58.43
+        },
+        {
+          "w": "enterrée",
+          "start": 58.43,
+          "end": 58.875
+        },
+        {
+          "w": "pour",
+          "start": 58.875,
+          "end": 59.065
+        },
+        {
+          "w": "fabriquer",
+          "start": 59.065,
+          "end": 59.58
+        },
+        {
+          "w": "l'une",
+          "start": 59.58,
+          "end": 59.735
+        },
+        {
+          "w": "des",
+          "start": 59.735,
+          "end": 59.915
+        },
+        {
+          "w": "plus",
+          "start": 59.915,
+          "end": 60.105
+        },
+        {
+          "w": "célèbres",
+          "start": 60.105,
+          "end": 60.58
+        },
+        {
+          "w": "impostures",
+          "start": 60.58,
+          "end": 61.18
+        },
+        {
+          "w": "de",
+          "start": 61.18,
+          "end": 61.37
+        },
+        {
+          "w": "l'histoire.",
+          "start": 61.37,
+          "end": 61.56
+        }
+      ]
+    }
+  ]
+}

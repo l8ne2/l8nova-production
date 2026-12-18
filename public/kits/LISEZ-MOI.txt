@@ -1,0 +1,12 @@
+Objets 3D (format GLB / glTF) — dépose ici les packs gratuits.
+
+Sources recommandées (licence CC0 : usage commercial autorisé, mention non obligatoire) :
+  - Kenney  (kenney.nl, rubrique 3D) : Furniture Kit, Car Kit, City Kit, Nature Kit, Building Kit...
+  - Quaternius (quaternius.com)
+
+Exemple : décompresse "Furniture Kit" dans public/kits/furniture/ puis, dans ton épisode :
+  const CHAISE = S.kit("kits/furniture/chairDesk.glb");
+  <S.Kit url={CHAISE} pos={[1,0,0]} height={0.9} fallback={...} />
+
+Les fichiers .glb sont les plus simples (tout est dans un seul fichier). Évite les .obj / .fbx.
+Le dossier demo/ contient une caisse de test.

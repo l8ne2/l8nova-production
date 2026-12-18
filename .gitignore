@@ -1,0 +1,8 @@
+﻿node_modules/
+dist/
+06_TEMP/
+05_OUTPUT/
+*.mp4
+*.wav
+*.mp3
+*.m4a
