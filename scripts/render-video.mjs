@@ -272,7 +272,7 @@ let failed = false;
 try {
   await Promise.race([
     renderDone,
-    new Promise((_, rej) => setTimeout(() => rej(new Error(`Render timeout after 1200s. Chrome stderr:\n${chromeErr.slice(-1200)}`)), 1200000)),
+    new Promise((_, rej) => setTimeout(() => rej(new Error(`Render timeout after 1200s. Chrome stderr:\n${chromeErr.slice(-1200)}`)), 3600000)),
   ]);
   if (ffmpegProc) {
     ffmpegProc.stdin.end();
