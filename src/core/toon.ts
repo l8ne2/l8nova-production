@@ -17,7 +17,7 @@ export type Build = "adult" | "stout" | "kid";
 export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
-  apron?: string; build?: Build;
+  apron?: string; build?: Build; glasses?: boolean | string; headRatio?: number; beard?: string;
 };
 type P2 = [number, number];
 
@@ -227,7 +227,8 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick";
+  | "pained" | "smile" | "smile_closed" | "lick"
+  | "deadpan" | "skeptical" | "smug" | "tired" | "worried";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -246,6 +247,11 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   smile: { eye: ["dot", "dot"], brow: [0, -1], mouth: "smirk" },
   smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
   lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" },
+  deadpan: { eye: ["lid", "lid"], brow: [1, 1], mouth: "dash" },
+  skeptical: { eye: ["lid", "small"], brow: [-4, 2], mouth: "dash" },
+  smug: { eye: ["lid", "lid"], brow: [-2, 1], mouth: "smirk" },
+  tired: { eye: ["slit", "slit"], brow: [-1, 3], mouth: "frown" },
+  worried: { eye: ["small", "small"], brow: [-4, 3], mouth: "frown" },
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>
@@ -306,7 +312,7 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
  *  down, everything slid toward the facing side. No blush, no catchlights. */
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
-  skin: string, moustache?: string, stout = false) => {
+  skin: string, moustache?: string, stout = false, glasses?: boolean | string, beard?: string) => {
   const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
   const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
   for (const side of [-1, 1]) {
@@ -321,6 +327,20 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
   mouth(p, F.mouth, mx, my, u);
   if (moustache) for (const s of [-1, 1])
     taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
+  if (glasses) {
+    const gc = typeof glasses === "string" ? glasses : INK;
+    const gw = 11.2 * u, gh = 10.6 * u;
+    for (const side of [-1, 1]) {
+      const gx = fx + side * ex;
+      p.ell(gx, ey, gw, gh, null, 2.5 * u);
+      p.stroke([[gx + side * gw, ey - 1.5 * u], [gx + side * (gw + 11 * u), ey - 3.5 * u]], 2.1 * u, gc);
+    }
+    p.stroke([[fx - ex + gw, ey], [fx + ex - gw, ey]], 2.3 * u, gc);
+  }
+  if (beard) {
+    const by = cy + 28 * u;
+    p.ell(mx, by, (stout ? 25 : 22) * u, 13 * u, beard, 2.6 * u, 0, 180);
+  }
   if (expr === "nervous") p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
 };
 
@@ -448,9 +468,38 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
   kid: { a: 112, torso: 0.85, legs: 1.0, tw: 0.72 },
 };
 
+export type Gesture =
+  | "none"
+  | "point"
+  | "pointLeft"
+  | "pointDown"
+  | "pointUp"
+  | "shrug"
+  | "hips"
+  | "cross"
+  | "panic"
+  | "headHold"
+  | "talk"
+  | "present"
+  | "think"
+  | "facepalm"
+  | "thumbsUp"
+  | "stop"
+  | "clap"
+  | "cheer"
+  | "salute"
+  | "whisper"
+  | "count"
+  | "push"
+  | "leanBack";
+
 export type FrontOpts = {
   phase?: number; expr?: Expr; mode?: "march" | "stroll" | "stand" | "sit" | "fall"; look?: number; blink?: boolean | number; lift?: number;
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
+  /** Ricks Clips expressive two-arm acting pose */
+  gesture?: Gesture;
+  /** Animation phase/time (seconds) used by dynamic gestures like talk / panic / shrug */
+  gestureT?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
   light?: number; facing?: -1 | 0 | 1; seed?: number;
 };
@@ -462,9 +511,10 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
+    gesture = "none", gestureT = 0,
     light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
-  const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
+  const H0 = headBlob(seed, Bd.a, facing), H: Blob = o.headRatio ? { ...H0, b: H0.a * o.headRatio } : H0, W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
   // body bob 5 % (march) / 3 % (stroll) of the height, lowest at contact (phase 0 and 0.5)
   const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
@@ -536,6 +586,109 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     }
   }
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
+  else if (gesture && gesture !== "none" && !rifle && !prop) {
+    const SL = sh(-1), SR = sh(1);
+    const gt = gestureT || phase * 6.283;
+    const w1 = Math.sin(gt * 6.5);
+    const w2 = Math.cos(gt * 5.2);
+    if (gesture === "hips") {
+      // Classic skeptical/smug Ricks Clips hands-on-hips pose
+      arms.push({ pts: [SL, [tcx - 1.42 * T.a - 14 * u, SL[1] + 0.32 * HH], [tcx - 0.88 * T.a, torsoBot - 0.18 * HH]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.42 * T.a + 14 * u, SR[1] + 0.32 * HH], [tcx + 0.88 * T.a, torsoBot - 0.18 * HH]], front: true });
+    } else if (gesture === "cross") {
+      // Deadpan crossed arms across chest
+      arms.push({ pts: [SL, [tcx - 1.12 * T.a - 10 * u, SL[1] + 0.36 * HH], [tcx + 0.42 * T.a, SL[1] + 0.34 * HH]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.12 * T.a + 10 * u, SR[1] + 0.28 * HH], [tcx - 0.42 * T.a, SR[1] + 0.36 * HH]], front: true });
+    } else if (gesture === "shrug") {
+      // Expressive "idk / bof" shrug with slight bounce
+      const liftS = 0.08 * HH * (Math.sin(gt * 3.8) * 0.5 + 0.5);
+      arms.push({ pts: [SL, [tcx - 1.28 * T.a - 14 * u, SL[1] + 0.34 * HH - liftS], [tcx - 1.52 * T.a - 28 * u, SL[1] + 0.02 * HH - liftS]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.28 * T.a + 14 * u, SR[1] + 0.34 * HH - liftS], [tcx + 1.52 * T.a + 28 * u, SR[1] + 0.02 * HH - liftS]], front: true });
+    } else if (gesture === "point") {
+      // Right arm pointing straight across at subject, left hand on hip
+      arms.push({ pts: [SL, [tcx - 1.35 * T.a - 12 * u, SL[1] + 0.32 * HH], [tcx - 0.88 * T.a, torsoBot - 0.18 * HH]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.28 * T.a + 22 * u, SR[1] + 0.04 * HH], [tcx + 1.62 * T.a + 54 * u, SR[1] - 0.06 * HH + 4 * u * w1]], front: true });
+    } else if (gesture === "pointLeft") {
+      // Left arm pointing across, right hand resting on hip
+      arms.push({ pts: [SL, [tcx - 1.28 * T.a - 22 * u, SL[1] + 0.04 * HH], [tcx - 1.62 * T.a - 54 * u, SL[1] - 0.06 * HH + 4 * u * w1]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.35 * T.a + 12 * u, SR[1] + 0.32 * HH], [tcx + 0.88 * T.a, torsoBot - 0.18 * HH]], front: true });
+    } else if (gesture === "pointDown") {
+      // Pointing right down at the rails / expansion gap
+      arms.push({ pts: [SL, [tcx - 1.2 * T.a - 10 * u, SL[1] + 0.34 * HH], [tcx - 0.86 * T.a, torsoBot - 0.16 * HH]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.18 * T.a + 20 * u, SR[1] + 0.24 * HH], [tcx + 1.35 * T.a + 38 * u, torsoBot + 0.28 * HH + 5 * u * w1]], front: true });
+    } else if (gesture === "present") {
+      // Open-palm presenter sweep toward track/train
+      arms.push({ pts: [SL, [tcx - 1.22 * T.a - 14 * u, SL[1] + 0.36 * HH], [tcx - 1.38 * T.a - 24 * u, SL[1] + 0.14 * HH]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.28 * T.a + 24 * u, SR[1] + 0.12 * HH], [tcx + 1.56 * T.a + 48 * u, SR[1] - 0.28 * HH + 4 * u * w2]], front: true });
+    } else if (gesture === "panic") {
+      // Both arms thrown straight up, waving frantically
+      arms.push({ pts: [SL, [tcx - 1.28 * T.a - 16 * u, SL[1] - 0.22 * HH], [tcx - 1.38 * T.a - 30 * u + 10 * u * w1, SL[1] - 0.82 * HH + 6 * u * w2]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.28 * T.a + 16 * u, SR[1] - 0.22 * HH], [tcx + 1.38 * T.a + 30 * u - 10 * u * w1, SR[1] - 0.82 * HH + 6 * u * w2]], front: true });
+    } else if (gesture === "headHold") {
+      // Both hands clutching the sides of the head in disbelief
+      const jit = 3.5 * u * Math.sin(gt * 18.0);
+      arms.push({ pts: [SL, [tcx - 1.48 * T.a - 24 * u, SL[1] - 0.24 * HH], [tcx - 0.98 * H.a + jit, hc + 0.08 * HH]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.48 * T.a + 24 * u, SR[1] - 0.24 * HH], [tcx + 0.98 * H.a - jit, hc + 0.08 * HH]], front: true });
+    } else if (gesture === "talk") {
+      // Conversational alternating hand gestures while explaining
+      const aL = Math.sin(gt * 5.2);
+      const aR = Math.cos(gt * 4.4);
+      arms.push({ pts: [SL, [tcx - 1.22 * T.a - 14 * u, SL[1] + 0.22 * HH - 0.1 * HH * aL], [tcx - 1.36 * T.a - 26 * u - 10 * u * aL, SL[1] + 0.06 * HH - 0.24 * HH * aL]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.24 * T.a + 16 * u, SR[1] + 0.18 * HH - 0.12 * HH * aR], [tcx + 1.42 * T.a + 32 * u + 12 * u * aR, SR[1] - 0.02 * HH - 0.28 * HH * aR]], front: true });
+    } else if (gesture === "pointUp") {
+      // Eureka / look up at skyscraper / sky
+      arms.push({ pts: [SL, [tcx - 1.32 * T.a - 12 * u, SL[1] + 0.32 * HH], [tcx - 0.88 * T.a, torsoBot - 0.18 * HH]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.26 * T.a + 20 * u, SR[1] - 0.12 * HH], [tcx + 1.18 * T.a + 18 * u + 3 * u * w1, crown - 0.42 * HH]], front: true });
+    } else if (gesture === "think") {
+      // Right hand on chin, left arm supporting across torso
+      arms.push({ pts: [SL, [tcx - 1.18 * T.a - 8 * u, SL[1] + 0.36 * HH], [tcx + 0.12 * T.a, SL[1] + 0.34 * HH]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.24 * T.a + 16 * u, SR[1] + 0.18 * HH], [tcx + 0.28 * H.a, chin + 0.02 * HH + 2 * u * w2]], front: true });
+    } else if (gesture === "facepalm") {
+      // Classic "seriously?!" hand over face
+      arms.push({ pts: hang(-1, -sw), front: false });
+      arms.push({ pts: [SR, [tcx + 1.26 * T.a + 20 * u, SR[1] - 0.06 * HH], [tcx + 0.08 * H.a, hc + 0.16 * HH]], front: true });
+    } else if (gesture === "thumbsUp") {
+      // Positive payoff / validation pose
+      arms.push({ pts: [SL, [tcx - 1.32 * T.a - 12 * u, SL[1] + 0.32 * HH], [tcx - 0.88 * T.a, torsoBot - 0.18 * HH]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.34 * T.a + 24 * u, SR[1] + 0.1 * HH], [tcx + 1.56 * T.a + 38 * u, SR[1] - 0.24 * HH + 4 * u * w1]], front: true });
+    } else if (gesture === "stop") {
+      // Palm forward warning / "wait!"
+      arms.push({ pts: hang(-1, 0), front: false });
+      arms.push({ pts: [SR, [tcx + 1.18 * T.a + 18 * u, SR[1] + 0.14 * HH], [tcx + 0.92 * T.a + 16 * u, SR[1] - 0.12 * HH + 2 * u * w1]], front: true });
+    } else if (gesture === "clap") {
+      // Dynamic clapping hands in front of chest
+      const sep = (Math.sin(gt * 14.0) * 0.5 + 0.5) * 18 * u;
+      arms.push({ pts: [SL, [tcx - 1.16 * T.a - 12 * u, SL[1] + 0.28 * HH], [tcx - 4 * u - sep, SL[1] + 0.22 * HH]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.16 * T.a + 12 * u, SR[1] + 0.28 * HH], [tcx + 4 * u + sep, SR[1] + 0.22 * HH]], front: true });
+    } else if (gesture === "cheer") {
+      // Victory / celebration pump both arms
+      const pump = 0.14 * HH * (Math.sin(gt * 9.0) * 0.5 + 0.5);
+      arms.push({ pts: [SL, [tcx - 1.24 * T.a - 16 * u, SL[1] - 0.14 * HH], [tcx - 1.2 * T.a - 18 * u, SL[1] - 0.72 * HH - pump]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.24 * T.a + 16 * u, SR[1] - 0.14 * HH], [tcx + 1.2 * T.a + 18 * u, SR[1] - 0.72 * HH - pump]], front: true });
+    } else if (gesture === "salute") {
+      // Crisp military / historical salute at the brow
+      arms.push({ pts: hang(-1, 0), front: false });
+      arms.push({ pts: [SR, [tcx + 1.38 * T.a + 24 * u, SR[1] - 0.16 * HH], [tcx + 0.42 * H.a, hc - 0.22 * HH]], front: true });
+    } else if (gesture === "whisper") {
+      // Hand cupped near mouth ("here's the secret")
+      arms.push({ pts: [SL, [tcx - 1.28 * T.a - 10 * u, SL[1] + 0.34 * HH], [tcx - 0.88 * T.a, torsoBot - 0.18 * HH]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.2 * T.a + 14 * u, SR[1] + 0.14 * HH], [tcx + 0.34 * H.a, chin - 0.12 * HH]], front: true });
+    } else if (gesture === "count") {
+      // Rhythmic counting beat gesture
+      const bob = Math.abs(Math.sin(gt * 6.0)) * 0.14 * HH;
+      arms.push({ pts: [SL, [tcx - 1.2 * T.a - 10 * u, SL[1] + 0.34 * HH], [tcx - 0.88 * T.a, torsoBot - 0.18 * HH]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.24 * T.a + 18 * u, SR[1] + 0.14 * HH], [tcx + 1.46 * T.a + 32 * u, SR[1] - 0.26 * HH - bob]], front: true });
+    } else if (gesture === "push") {
+      // Both arms pushing forward straining
+      const strain = 4 * u * Math.sin(gt * 12.0);
+      arms.push({ pts: [SL, [tcx - 1.18 * T.a - 14 * u, SL[1] + 0.18 * HH], [tcx - 0.4 * T.a + strain, SL[1] + 0.16 * HH]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.28 * T.a + 24 * u, SR[1] + 0.14 * HH], [tcx + 1.56 * T.a + 44 * u + strain, SR[1] + 0.12 * HH]], front: true });
+    } else if (gesture === "leanBack") {
+      // Defensive "whoa, back off!"
+      arms.push({ pts: [SL, [tcx - 1.32 * T.a - 18 * u, SL[1] + 0.04 * HH], [tcx - 1.48 * T.a - 28 * u, SL[1] - 0.36 * HH]], front: true });
+      arms.push({ pts: [SR, [tcx + 1.32 * T.a + 18 * u, SR[1] + 0.04 * HH], [tcx + 1.48 * T.a + 28 * u, SR[1] - 0.36 * HH]], front: true });
+    }
+  }
   else {
     arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
     if (rifle) {
@@ -643,7 +796,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap" && o.hat !== "chef";
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.glasses, o.beard);
   p.rot = null;
 };
 
@@ -670,7 +823,7 @@ const SWING_HIP = 733;
 export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", blink = false, stomp = 1, pose = 0, stride = 1, light = DEF_LIGHT, seed = 1 } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
-  const H: Blob = { ...headBlob(seed, Bd.a, 1), asym: 0.12, rot: rad(3 + 3 * (rnd(seed, 7) - 0.5)) };
+  const H0s = headBlob(seed, Bd.a, 1), H: Blob = { ...H0s, b: o.headRatio ? H0s.a * o.headRatio : H0s.b, asym: 0.12, rot: rad(3 + 3 * (rnd(seed, 7) - 0.5)) };
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, sole = 975, ankY = sole - 4 * u;
   const thick = thickAngle(light), ow = 5 * u;
   const legLen = (Bd.legs + 0.12) * HH - 4 * u, l1 = legLen / 2, l2 = legLen / 2;

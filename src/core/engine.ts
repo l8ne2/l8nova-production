@@ -48,7 +48,7 @@ export class L8novaEngine {
   private flashPlane: THREE.Mesh;
   private flashMat: THREE.MeshBasicMaterial;
 
-  constructor(canvas: HTMLCanvasElement, story: L8novaScene, options: { multisampling?: number; grain?: boolean; grainAmount?: number } = {}) {
+  constructor(canvas: HTMLCanvasElement, story: L8novaScene, options: { multisampling?: number; grain?: boolean; grainAmount?: number; worldInk?: boolean } = {}) {
     this.story = story;
     const { width, height } = story;
 
@@ -104,7 +104,7 @@ export class L8novaEngine {
     this.grain = new GrainEffect({ amount: grainEnabled ? (options.grainAmount ?? 0.022) : 0, cellPx: 1.5 });
 
     this.composer.addPass(new RenderPass(this.scene, this.camera));
-    this.composer.addPass(this.ink);
+    if (options.worldInk !== false) this.composer.addPass(this.ink);
     this.composer.addPass(new EffectPass(this.camera, this.lens.pre));
     this.composer.addPass(new EffectPass(this.camera, this.lens.main));
     // GrainEffect is now properly connected (after ToneMapping & Grade).

@@ -16,6 +16,12 @@ export type CharacterArchetype = {
   buttons?: string;
   moustache?: string;
   apron?: string;
+  /** Lunettes rondes cartoon (true = #241726, ou couleur hex). */
+  glasses?: boolean | string;
+  /** Ratio hauteur/largeur de la tête (ex. 0.79 = ovale large 1.27:1 style Ricks Clips). */
+  headRatio?: number;
+  /** Barbe / collier de barbe (couleur hex). */
+  beard?: string;
 };
 
 export const SKIN_TONES = ["#ffe2c2", "#f5c9a0", "#ecd0b6", "#c99067", "#8d5b3e"];
@@ -36,6 +42,9 @@ export function createOutfit(cfg: CharacterArchetype): Outfit {
     buttons: cfg.buttons,
     moustache: cfg.moustache,
     apron: cfg.apron,
+    glasses: cfg.glasses,
+    headRatio: cfg.headRatio,
+    beard: cfg.beard,
   };
 }
 

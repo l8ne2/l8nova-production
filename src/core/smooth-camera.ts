@@ -1,37 +1,25 @@
-// SmoothSplineCameraRig v2 — PCHIP + Gaussian smoothing + single-bell & continuous micro-push
-// Compatible with existing v1 scenes (all new SmoothShotDef fields are optional).
-// Designed to satisfy smooth_camera.py:
-//  - 0 shakes, 0 sudden zooms
-//  - single bell-curve move per transition (1 speed peak, no stop-go)
-//  - continuous micro-push (+0.07 to +0.13 %/frame) so longest dead rest <= 13 f
+// SmoothSplineCameraRig v3 + MovimentoCameraRig (Trilha / cubic-bezier / logZoom)
+// 100% backward compatible with v1 & v2 scenes (all existing exports preserved).
+// New in v3 (ported from docs/movimento.md):
+//  - bezier(x, x1, y1, x2, y2): exact cubic-bezier timing curve solver
+//  - pico, picoSuave, freioLongo, arranqueTardio, geo, bounce
+//  - Trilha: additive overlapping moves so speed never drops to zero (eliminates stop-go)
+//  - MovimentoCameraRig: posX/Y/Z, lookX/Y/Z, logZoom (exponential zoom), bankDeg
 
 export interface SmoothCamKey {
   t: number;
   pos: [number, number, number];
   look: [number, number, number];
   fov: number;
-  /** Roulis / inclinaison latérale en degrés (optionnel, défaut 0). */
   bank?: number;
 }
 
 export interface SmoothShotDef {
   name: string;
   start: number;
-  /** Écart-type du lissage gaussien en secondes (défaut 0.16). */
   sd?: number;
-  /**
-   * "bell" : courbe quintique pure entre le premier et le dernier keyframe (1 seul pic garanti).
-   * "pchip" : interpolation PCHIP monotone + lissage gaussien (défaut).
-   */
   easeMode?: "pchip" | "bell";
-  /**
-   * Zoom-in continu anti-fixe (% par frame, ex. 0.0010 = 0.10 %/frame).
-   * Défaut 0 pour compatibilité v1; mettre ~0.0010 sur les nouveaux plans.
-   */
   microPushPerFrame?: number;
-  /**
-   * Légère translation continue du point d'origine par seconde (m/s) pour éviter tout plan mort.
-   */
   driftPerSec?: [number, number, number];
   keys: SmoothCamKey[];
 }
@@ -40,10 +28,153 @@ export interface SmoothCamSample {
   pos: [number, number, number];
   look: [number, number, number];
   fov: number;
-  /** Angle de roulis en radians (compatible FrameState.cam.roll). */
   roll: number;
   focusDist: number;
 }
+
+// ============================================================================
+// v3: Courbes de mouvement continues (docs/movimento.md)
+// ============================================================================
+
+export type CurveFn = (x: number) => number;
+
+/** Résout cubic-bezier(x1, y1, x2, y2) par dichotomie (24 itérations). */
+export function bezier(x: number, x1: number, y1: number, x2: number, y2: number): number {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  let a = 0;
+  let b = 1;
+  for (let i = 0; i < 24; i++) {
+    const u = (a + b) * 0.5;
+    const q = 1 - u;
+    const bx = 3 * x1 * u * q * q + 3 * x2 * u * u * q + u * u * u;
+    if (bx < x) a = u;
+    else b = u;
+  }
+  const u = (a + b) * 0.5;
+  const q = 1 - u;
+  return 3 * y1 * u * q * q + 3 * y2 * u * u * q + u * u * u;
+}
+
+/** Standard : changement de cadrage ou déplacement d'objet (0.825, 0, 0.15, 1). */
+export const pico: CurveFn = (x) => bezier(x, 0.825, 0, 0.15, 1);
+/** Douce : push caméra et mouvements chevauchés (0.695, 0, 0.29, 1). */
+export const picoSuave: CurveFn = (x) => bezier(x, 0.695, 0, 0.29, 1);
+/** Frein long : arrivée d'objet, mot, icône, nombre (0.35, 0, 0, 1). */
+export const freioLongo: CurveFn = (x) => bezier(x, 0.35, 0, 0, 1);
+/** Départ tardif : sortie de scène (1, 0, 0.75, 1). */
+export const arranqueTardio: CurveFn = (x) => bezier(x, 1, 0, 0.75, 1);
+/** Dérive longue / arrière-plan (0.37, 0, 0.33, 0.98). */
+export const geo: CurveFn = (x) => bezier(x, 0.37, 0, 0.33, 0.98);
+
+/**
+ * Ressort court : dépasse la cible puis se stabilise.
+ * Recommandations : expression/icône 0.08–0.14 (2–3 oscillations), texte 0.04–0.06, caméra max 0.03 (1 oscillation).
+ */
+export function bounce(x: number, overshoot = 0.12, oscillations = 2): number {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const c = 0.42;
+  if (x < c) {
+    const u = x / c;
+    return (1 + overshoot) * u * u * (3 - 2 * u);
+  }
+  const u = (x - c) / (1 - c);
+  return 1 + overshoot * Math.cos(u * Math.PI * (oscillations + 0.5)) * Math.pow(1 - u, 2.2);
+}
+
+export interface TrilhaMove {
+  /** Début du mouvement en secondes (commencer 0,3–1,3 s AVANT la fin du précédent !). */
+  start: number;
+  /** Durée en secondes. */
+  duration: number;
+  /** Delta ajouté (additif, jamais absolu). */
+  delta: number;
+  /** Courbe de temps (défaut : pico). */
+  curve?: CurveFn;
+}
+
+/**
+ * Piste additive continue : valeur(t) = initial + driftPerSec * t + Σ delta * curve((t - start) / duration).
+ */
+export class Trilha {
+  constructor(
+    public initial: number,
+    public driftPerSec = 0,
+    public moves: TrilhaMove[] = [],
+  ) {}
+
+  add(start: number, duration: number, delta: number, curve: CurveFn = pico): this {
+    this.moves.push({ start, duration, delta, curve });
+    return this;
+  }
+
+  /** Ajoute un mouvement qui ARRIVE pile à `arriveAt` (ex. sur le mot clé de words.json). */
+  addArrive(arriveAt: number, duration: number, delta: number, curve: CurveFn = pico): this {
+    this.moves.push({ start: arriveAt - duration, duration, delta, curve });
+    return this;
+  }
+
+  eval(t: number): number {
+    let v = this.initial + this.driftPerSec * t;
+    for (const m of this.moves) {
+      const u = (t - m.start) / Math.max(1e-6, m.duration);
+      v += m.delta * (m.curve ?? pico)(u);
+    }
+    return v;
+  }
+}
+
+export interface MovimentoCameraTracks {
+  posX: Trilha;
+  posY: Trilha;
+  posZ: Trilha;
+  lookX: Trilha;
+  lookY: Trilha;
+  lookZ: Trilha;
+  /** FOV de base en degrés (ex. 46). Le zoom est appliqué en exponentielle via logZoom ! */
+  baseFov: number;
+  /** Zoom logarithmique : fov(t) = baseFov / exp(logZoom.eval(t)). */
+  logZoom?: Trilha;
+  /** Roulis en degrés. */
+  bankDeg?: Trilha;
+}
+
+export class MovimentoCameraRig {
+  constructor(
+    private tracks: MovimentoCameraTracks,
+    private fps = 30,
+  ) {}
+
+  sample(frame: number): SmoothCamSample {
+    return this.sampleAt(frame / this.fps);
+  }
+
+  sampleAt(t: number): SmoothCamSample {
+    const px = this.tracks.posX.eval(t);
+    const py = this.tracks.posY.eval(t);
+    const pz = this.tracks.posZ.eval(t);
+    const lx = this.tracks.lookX.eval(t);
+    const ly = this.tracks.lookY.eval(t);
+    const lz = this.tracks.lookZ.eval(t);
+    const lzVal = this.tracks.logZoom ? this.tracks.logZoom.eval(t) : 0;
+    const zoom = Math.exp(lzVal);
+    const fov = Math.max(18, Math.min(78, this.tracks.baseFov / Math.max(0.25, zoom)));
+    const bankDeg = this.tracks.bankDeg ? this.tracks.bankDeg.eval(t) : 0;
+    const focusDist = Math.max(0.05, Math.hypot(lx - px, ly - py, lz - pz));
+    return {
+      pos: [px, py, pz],
+      look: [lx, ly, lz],
+      fov,
+      roll: (bankDeg * Math.PI) / 180,
+      focusDist,
+    };
+  }
+}
+
+// ============================================================================
+// v1 / v2: SmoothSplineCameraRig (rétrocompatible)
+// ============================================================================
 
 interface CompiledShot {
   name: string;
@@ -54,7 +185,6 @@ interface CompiledShot {
   n: number;
   microPushPerFrame: number;
   driftPerSec: [number, number, number];
-  /** Table plate de longueur n * 9 : [px, py, pz, dx, dy, dz, dist, fov, bankDeg] */
   data: Float64Array;
 }
 
@@ -93,7 +223,6 @@ function pchipSlopes(ts: number[], ys: number[]): number[] {
   if (Math.sign(mn) !== Math.sign(delta[n - 2])) mn = 0;
   else if (Math.abs(mn) > 3 * Math.abs(delta[n - 2])) mn = 3 * delta[n - 2];
   m[n - 1] = mn;
-
   return m;
 }
 
@@ -112,11 +241,7 @@ function evalPchip(ts: number[], ys: number[], ms: number[], t: number): number 
   const s = (t - ts[lo]) / h;
   const s2 = s * s;
   const s3 = s2 * s;
-  const h00 = 2 * s3 - 3 * s2 + 1;
-  const h10 = s3 - 2 * s2 + s;
-  const h01 = -2 * s3 + 3 * s2;
-  const h11 = s3 - s2;
-  return h00 * ys[lo] + h10 * h * ms[lo] + h01 * ys[lo + 1] + h11 * h * ms[lo + 1];
+  return (2 * s3 - 3 * s2 + 1) * ys[lo] + (s3 - 2 * s2 + s) * h * ms[lo] + (-2 * s3 + 3 * s2) * ys[lo + 1] + (s3 - s2) * h * ms[lo + 1];
 }
 
 function smootherstep(u: number): number {
@@ -146,9 +271,7 @@ function gaussianSmoothChannel(src: Float64Array, n: number, stride: number, off
     }
     tmp[i] = acc;
   }
-  for (let i = 0; i < n; i++) {
-    src[i * stride + offset] = tmp[i];
-  }
+  for (let i = 0; i < n; i++) src[i * stride + offset] = tmp[i];
 }
 
 function compileShot(def: SmoothShotDef, dt = 0.01): CompiledShot {
@@ -185,22 +308,16 @@ function compileShot(def: SmoothShotDef, dt = 0.01): CompiledShot {
     for (let i = 0; i < n; i++) {
       const t = Math.min(t1, t0 + i * dt);
       const u = smootherstep((t - t0) / dur);
-      for (let c = 0; c < CH; c++) {
-        data[i * CH + c] = raw[c][0] + (raw[c][last] - raw[c][0]) * u;
-      }
+      for (let c = 0; c < CH; c++) data[i * CH + c] = raw[c][0] + (raw[c][last] - raw[c][0]) * u;
     }
   } else {
     const slopes = raw.map((ys) => pchipSlopes(ts, ys));
     for (let i = 0; i < n; i++) {
       const t = Math.min(t1, t0 + i * dt);
-      for (let c = 0; c < CH; c++) {
-        data[i * CH + c] = evalPchip(ts, raw[c], slopes[c], t);
-      }
+      for (let c = 0; c < CH; c++) data[i * CH + c] = evalPchip(ts, raw[c], slopes[c], t);
     }
     const sigmaSamples = sd / dt;
-    for (let c = 0; c < CH; c++) {
-      gaussianSmoothChannel(data, n, CH, c, sigmaSamples);
-    }
+    for (let c = 0; c < CH; c++) gaussianSmoothChannel(data, n, CH, c, sigmaSamples);
   }
 
   return {
@@ -235,15 +352,12 @@ export class SmoothSplineCameraRig {
       if (t >= s.start) shot = s;
       else break;
     }
-
     const clamped = Math.max(shot.t0, Math.min(shot.t1, t));
     const f = (clamped - shot.t0) / shot.dt;
     const i0 = Math.min(shot.n - 1, Math.floor(f));
     const i1 = Math.min(shot.n - 1, i0 + 1);
     const alpha = f - i0;
-
-    const get = (c: number) =>
-      shot.data[i0 * CH + c] * (1 - alpha) + shot.data[i1 * CH + c] * alpha;
+    const get = (c: number) => shot.data[i0 * CH + c] * (1 - alpha) + shot.data[i1 * CH + c] * alpha;
 
     const elapsed = Math.max(0, t - shot.start);
     const px = get(0) + shot.driftPerSec[0] * elapsed;
@@ -253,7 +367,6 @@ export class SmoothSplineCameraRig {
     const dLen = Math.max(1e-6, Math.hypot(dx, dy, dz));
     dx /= dLen; dy /= dLen; dz /= dLen;
     const dist = Math.max(0.05, get(6));
-    // Continuous subtle zoom-in (never dead, ~0.09–0.12 %/frame)
     const zoomScale = 1.0 + shot.microPushPerFrame * this.fps * elapsed;
     const fov = Math.max(18, Math.min(75, get(7) / Math.max(0.95, zoomScale)));
     const bankDeg = get(8);
@@ -267,7 +380,6 @@ export class SmoothSplineCameraRig {
     };
   }
 
-  /** Mesure vitesse max et rotation max par frame (anti-saccade, style animation-engine). */
   logMetrics(): void {
     const dt = 1 / this.fps;
     for (const s of this.shots) {
@@ -278,7 +390,6 @@ export class SmoothSplineCameraRig {
         const cur = this.sampleAt(t);
         const speed = Math.hypot(cur.pos[0] - prev.pos[0], cur.pos[1] - prev.pos[1], cur.pos[2] - prev.pos[2]) / dt;
         if (speed > maxSpeed) maxSpeed = speed;
-
         const d1x = prev.look[0] - prev.pos[0], d1y = prev.look[1] - prev.pos[1], d1z = prev.look[2] - prev.pos[2];
         const d2x = cur.look[0] - cur.pos[0], d2y = cur.look[1] - cur.pos[1], d2z = cur.look[2] - cur.pos[2];
         const l1 = Math.max(1e-6, Math.hypot(d1x, d1y, d1z));
@@ -286,7 +397,6 @@ export class SmoothSplineCameraRig {
         const dot = Math.max(-1, Math.min(1, (d1x * d2x + d1y * d2y + d1z * d2z) / (l1 * l2)));
         const rotDeg = (Math.acos(dot) * 180) / Math.PI;
         if (rotDeg > maxRotDeg) maxRotDeg = rotDeg;
-
         prev = cur;
       }
       console.log(`[SmoothCam] shot="${s.name}" maxSpeed=${maxSpeed.toFixed(2)} m/s | maxRot=${maxRotDeg.toFixed(2)}°/frame`);
