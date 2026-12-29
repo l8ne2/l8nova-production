@@ -1,0 +1,20 @@
+# Le faux capitaine v3 DYNAMIC (19 shots = 53.80 s)
+hook_frip      2.4   1
+stop_soldats   3.6   1
+no_papers      2.8   1
+heels_click    2.7   1
+ex_prison      3.2   1
+no_job         4.0   1
+eureka         2.5   1
+march_wide     3.3   1
+march_close    2.6   1
+mairie_arrive  2.4   1
+mayor_panic    1.8   1
+point_soldat   3.0   1
+mandat_close   2.3   1
+caisse_gold    3.8   1
+escort_car     2.4   1
+escape_poste   2.8   1
+escape_gare    3.2   1
+end_voigt      2.7   1
+end_all        2.3   1

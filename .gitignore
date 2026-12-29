@@ -6,3 +6,10 @@ dist/
 *.wav
 *.mp3
 *.m4a
+
+CARTOON_ENGINE/
+*.mp4
+*.wav
+*.mp3
+*.exe
+

@@ -1,0 +1,7 @@
+# Le radar qu'il a voulu pieger
+flash1   3.6   0.9
+idea     4.9   0.62
+rev      2.5   1.0
+flash2   3.7   0.86
+police   1.7   1.2
+end      1.6   1.0
